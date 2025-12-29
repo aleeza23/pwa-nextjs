@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
+import withPWA from "@ducanh2912/next-pwa";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  reactStrictMode: true,
+  turbopack: {},
 };
 
-export default nextConfig;
+/**
+ * Enable PWA ONLY in production
+ * Disable it in development
+ */
+export default withPWA({
+  dest: "public",
+  // disable: process.env.NODE_ENV === "development",
+})(nextConfig);
